@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <title>Pump Changes</title>
+      <link rel="apple-touch-icon" sizes="57x57" href="/images/apple-touch-icon-57x57.png">
+      <link rel="apple-touch-icon" sizes="60x60" href="/images/apple-touch-icon-60x60.png">
+      <link rel="apple-touch-icon" sizes="72x72" href="/images/apple-touch-icon-72x72.png">
+      <link rel="apple-touch-icon" sizes="76x76" href="/images/apple-touch-icon-76x76.png">
+      <link rel="apple-touch-icon" sizes="114x114" href="/images/apple-touch-icon-114x114.png">
+      <link rel="apple-touch-icon" sizes="120x120" href="/images/apple-touch-icon-120x120.png">
+      <link rel="apple-touch-icon" sizes="144x144" href="/images/apple-touch-icon-144x144.png">
+      <link rel="apple-touch-icon" sizes="152x152" href="/images/apple-touch-icon-152x152.png">
+      <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+      <link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+      <link rel="icon" type="image/png" href="/images/android-chrome-192x192.png" sizes="192x192">
+      <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96">
+      <link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
+      <link rel="manifest" href="/manifest.json">
+      <link rel="shortcut icon" href="/images/favicon.ico">
+      <meta name="msapplication-TileColor" content="#00a300">
+      <meta name="msapplication-TileImage" content="/images/mstile-144x144.png">
+      <meta name="msapplication-config" content="/browserconfig.xml">
+      <meta name="theme-color" content="#333333">
+
+      <link rel="preload" href="/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+      <link rel="preload" href="/css/dropdown.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+      <link rel="preload" href="/css/drawer.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+      <link rel="preload" href="/css/pumpcalendar.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+      <link rel="preload" href="/css/ui-darkness/jquery-ui.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+      <%- include('preloadCSS')%>
+
+    </head>
+  <body>
+    <%- include('partials/toolbar') %>
+
+    <main id="pc_page">
+      <div id="pc_current"></div>
+
+      <form id="pc_form" class="pc-card">
+        <h3 id="pc_form_title"></h3>
+        <div id="pc_choices" role="group" aria-labelledby="pc_form_title"></div>
+        <div class="pc-fields">
+          <label><span class="translate">Date</span> <input type="date" id="pc_date" required></label>
+          <label><span class="translate">Time</span> <input type="time" id="pc_time" required></label>
+          <label class="pc-wide"><span class="translate">Notes</span> <input type="text" id="pc_notes" maxlength="500"></label>
+          <button type="submit" id="pc_save" class="pc-button pc-primary"></button>
+          <button type="button" id="pc_cancel" class="pc-button translate">Cancel</button>
+        </div>
+        <div id="pc_status" role="status"></div>
+      </form>
+
+      <section class="pc-card">
+        <div class="pc-head">
+          <button type="button" id="pc_prev" class="pc-button" aria-label="Previous month">&lsaquo;</button>
+          <h3 id="pc_month" aria-live="polite"></h3>
+          <button type="button" id="pc_next" class="pc-button" aria-label="Next month">&rsaquo;</button>
+          <button type="button" id="pc_today" class="pc-button translate">Today</button>
+        </div>
+        <div id="pc_legend" role="group" aria-label="Show or hide"></div>
+        <div id="pc_grid"></div>
+      </section>
+
+      <section class="pc-card">
+        <div class="pc-head">
+          <h3 id="pc_log_title"></h3>
+          <button type="button" id="pc_show_month" class="pc-button translate">Show month</button>
+          <button type="button" id="pc_show_all" class="pc-button translate">Show all</button>
+        </div>
+        <div id="pc_log"></div>
+      </section>
+    </main>
+
+    <%- include('partials/authentication-status') %>
+
+    <script src="<%= locals.bundle %>/js/bundle.app.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/pumpcalendarinit.js"></script>
+  </body>
+</html>

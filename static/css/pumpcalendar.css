@@ -1,0 +1,163 @@
+/* Marker colours are checked for colour vision deficiency on #1a1a19. Refill and battery are the
+   closest pair, so every marker also carries a letter. */
+#pc_page {
+  --pc-new: #3987e5;
+  --pc-refill: #c98500;
+  --pc-cannula: #d55181;
+  --pc-battery: #008300;
+  --pc-surface: #1a1a19;
+  --pc-line: #3a3a38;
+  --pc-ink: #f2f2f0;
+  --pc-muted: #b5b5b0;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+  color: var(--pc-ink);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+#pc_page * { box-sizing: border-box; }
+#pc_page h3 { margin: 0; font-size: 17px; }
+#pc_page button, #pc_page input { font: inherit; color: inherit; }
+#pc_page button { cursor: pointer; }
+#pc_page :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+.pc-muted { color: var(--pc-muted); font-size: 13px; }
+.pc-card, .pc-tile {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.pc-card { margin-top: 12px; }
+
+#pc_current { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pc-age { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; margin: 4px 0; }
+
+.pc-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.pc-mark.pc-new { background: var(--pc-new); color: #000; }
+.pc-mark.pc-refill { background: var(--pc-refill); color: #000; }
+.pc-mark.pc-cannula { background: var(--pc-cannula); color: #000; }
+.pc-mark.pc-battery { background: var(--pc-battery); }
+.pc-mark.pc-unspecified { background: transparent; border: 2px dashed var(--pc-new); }
+
+.pc-button, .pc-chip {
+  min-height: 36px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid #6b6b67;
+  border-radius: 8px;
+}
+.pc-button:hover, .pc-chip:hover { background: #2c2c2a; }
+#pc_page .pc-primary { background: #f2f2f0; border-color: #f2f2f0; color: #000; font-weight: 700; }
+.pc-button:disabled { opacity: 0.5; }
+
+#pc_choices, #pc_legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.pc-chip { display: inline-flex; align-items: center; gap: 8px; }
+#pc_choices .pc-chip[aria-pressed="true"] { background: #3a3a38; border-color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+#pc_legend .pc-chip { border-color: transparent; padding: 5px 8px; font-size: 13px; }
+#pc_legend .pc-chip[aria-pressed="false"] { opacity: 0.55; text-decoration: line-through; }
+
+.pc-fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.pc-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--pc-muted); }
+.pc-fields .pc-wide { flex: 1 1 200px; }
+.pc-fields input {
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  background: #000;
+  border: 1px solid #6b6b67;
+  border-radius: 8px;
+  color-scheme: dark;
+}
+#pc_page .pc-fields input { color: var(--pc-ink); font-size: 16px; }
+#pc_status:not(:empty) { margin-top: 10px; }
+.pc-error { color: #ff9d9d; }
+
+.pc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#pc_month { min-width: 150px; text-align: center; }
+#pc_today, #pc_show_month { margin-left: auto; }
+#pc_log_title { margin-right: auto; }
+#pc_show_month { margin-left: 0; }
+
+#pc_grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.pc-weekday { text-align: center; font-size: 12px; color: var(--pc-muted); }
+.pc-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 88px;
+  padding: 6px;
+  background: #111;
+  border: 1px solid var(--pc-line);
+  border-radius: 8px;
+  text-align: left;
+}
+button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
+.pc-day.pc-selected { border-color: #fff; }
+.pc-out { background: transparent; }
+.pc-out > .pc-date, .pc-out > .pc-marks { opacity: 0.55; }
+.pc-date { font-size: 13px; }
+.pc-today > .pc-date { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.pc-marks { display: flex; flex-direction: column; gap: 3px; }
+.pc-entry { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+
+.pc-tip {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 270px;
+  padding: 12px;
+  background: #2c2c2a;
+  border: 1px solid #6b6b67;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+/* The three right-hand columns open leftwards; seven weekday headings keep the count aligned. */
+.pc-day:nth-child(7n) .pc-tip, .pc-day:nth-child(7n-1) .pc-tip, .pc-day:nth-child(7n-2) .pc-tip { left: auto; right: 0; }
+.pc-day:focus-visible .pc-tip { display: block; }
+@media (hover: hover) { .pc-day:hover .pc-tip { display: block; } }
+
+.pc-details + .pc-details { margin-top: 10px; padding-top: 10px; border-top: 1px solid #6b6b67; }
+.pc-details-title { display: flex; align-items: center; gap: 8px; }
+.pc-fills-title { margin-top: 6px; font-size: 13px; }
+.pc-fills { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
+.pc-fills li { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: var(--pc-muted); }
+.pc-fills .pc-this { color: var(--pc-ink); font-weight: 700; }
+.pc-fills .pc-mark { width: 16px; height: 16px; font-size: 10px; }
+.pc-notes { margin-top: 6px; font-style: italic; overflow-wrap: anywhere; }
+
+.pc-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--pc-line); }
+#pc_log { margin-top: 10px; }
+.pc-row .pc-details { min-width: 0; }
+.pc-row-side { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; align-content: flex-start; gap: 8px; }
+
+@media (max-width: 700px) {
+  .pc-card, .pc-tile { padding: 10px; }
+  #pc_current { gap: 6px; }
+  .pc-age { font-size: 17px; gap: 5px; }
+  .pc-day { min-height: 62px; padding: 4px; }
+  .pc-marks { flex-direction: row; flex-wrap: wrap; }
+  .pc-entry-text { display: none; }
+  .pc-tip { display: none !important; }
+  .pc-row-side { flex-direction: column; align-items: flex-end; flex-wrap: nowrap; }
+}
