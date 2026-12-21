@@ -51,24 +51,39 @@
         <div id="pc_status" role="status"></div>
       </form>
 
-      <section class="pc-card">
+      <section class="pc-card" id="pc_calendar">
+        <form id="pc_filters" class="pc-fields" role="search">
+          <label class="pc-wide"><span class="translate">Search the log</span> <input type="search" id="pc_search" placeholder="cannula, March, left arm…" autocomplete="off"></label>
+          <label><span class="translate">From</span> <input type="date" id="pc_from"></label>
+          <label><span class="translate">To</span> <input type="date" id="pc_to"></label>
+        </form>
+        <div id="pc_legend" role="group" aria-label="Show only"></div>
+        <div class="pc-head pc-results">
+          <span id="pc_found" role="status"></span>
+          <button type="button" id="pc_clear" class="pc-button translate">Clear filters</button>
+          <a href="#pc_log_card" id="pc_full_table" class="translate">Full table</a>
+        </div>
         <div class="pc-head">
           <button type="button" id="pc_prev" class="pc-button" aria-label="Previous month">&lsaquo;</button>
           <h3 id="pc_month" aria-live="polite"></h3>
           <button type="button" id="pc_next" class="pc-button" aria-label="Next month">&rsaquo;</button>
           <button type="button" id="pc_today" class="pc-button translate">Today</button>
         </div>
-        <div id="pc_legend" role="group" aria-label="Show or hide"></div>
         <div id="pc_grid"></div>
       </section>
 
-      <section class="pc-card">
+      <section class="pc-card" id="pc_log_card">
         <div class="pc-head">
           <h3 id="pc_log_title"></h3>
           <button type="button" id="pc_show_month" class="pc-button translate">Show month</button>
           <button type="button" id="pc_show_all" class="pc-button translate">Show all</button>
         </div>
-        <div id="pc_log"></div>
+        <p id="pc_empty" class="pc-muted"></p>
+        <table id="pc_table">
+          <thead><tr><th class="translate">Date</th><th class="translate">Change</th><th class="translate">Time in use</th><th class="translate">Notes</th></tr></thead>
+          <tbody id="pc_log"></tbody>
+        </table>
+        <button type="button" id="pc_more" class="pc-button translate">Show more</button>
       </section>
     </main>
 

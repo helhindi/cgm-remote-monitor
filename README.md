@@ -508,7 +508,7 @@ autonomy for your data:
   * `BAGE_URGENT` (`360`) - If time since last `Pump Battery Change` matches `BAGE_URGENT` hours, user will be issued a persistent warning of overdue change (default of 360 hours is 15 days).
 
 ##### Pump change calendar
-  The `/pumpcalendar` page (**Pump Changes** in the main menu) logs new cartridges, cartridge refills, cannula changes and pump battery changes, and shows them on a colour coded month calendar with details on hover and the full log below. It reads and writes the same `Insulin Change`, `Site Change` and `Pump Battery Change` treatments as Careportal, so the `iage`, `cage` and `bage` pills follow it. Whether a cartridge was new or refilled is stored in the treatment's `reason` as `New cartridge` or `Refill`; both reset `iage`. Logging needs the `careportal` plugin enabled.
+  The `/pumpcalendar` page (**Pump Changes** in the main menu) logs new cartridges, cartridge refills, cannula changes, pump battery changes and CGM sensor changes, and shows them on a colour coded month calendar with details on hover and a table of the log below. Search by text, date range or type to filter both; a search covers the whole history. It reads and writes the same `Insulin Change`, `Site Change`, `Pump Battery Change` and `Sensor Change` treatments as Careportal (`Sensor Start` is shown too), so the `iage`, `cage`, `bage` and `sage` pills follow it. Whether a cartridge was new or refilled is stored in the treatment's `reason` as `New cartridge` or `Refill`; both reset `iage`. Logging needs the `careportal` plugin enabled.
 
 ##### `treatmentnotify` (Treatment Notifications)
   Generates notifications when a treatment has been entered and snoozes alarms minutes after a treatment.
