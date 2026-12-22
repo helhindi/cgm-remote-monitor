@@ -146,10 +146,12 @@
 #pc_show_month { margin-left: 0; }
 
 #pc_grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-/* The day the cartridge in use must be replaced */
-.pc-day.pc-expires { border-color: #ff4d4d; box-shadow: inset 0 5px 0 #ff4d4d; padding-top: 10px; background: #2b1212; }
-.pc-expiry { color: #ff9d9d; font-size: 12px; font-weight: 700; line-height: 1.25; }
-.pc-expiry-short { display: none; }
+/* The day the cartridge or sensor in use must be replaced */
+.pc-expiry { padding-left: 6px; border-left: 3px solid var(--pc-muted); color: #f08585; font-size: 12px; line-height: 1.25; }
+.pc-expiry-new { border-color: #00a800; }
+.pc-expiry-refill { border-color: #f0a000; }
+.pc-expiry-sensor { border-color: var(--pc-sensor); }
+.pc-expiry .pc-mark { display: none; }
 .pc-weekday { text-align: center; font-size: 12px; color: var(--pc-muted); }
 .pc-day {
   position: relative;
@@ -235,7 +237,8 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
   .pc-day { min-height: 62px; padding: 4px; }
   .pc-marks { flex-direction: row; flex-wrap: wrap; }
   .pc-entry-text, .pc-expiry-text { display: none; }
-  .pc-expiry-short { display: inline; font-size: 11px; }
+  .pc-expiry { padding: 0; border: 0; }
+  .pc-expiry .pc-mark { display: block; --pc-icon-fill: transparent; color: #f08585; opacity: 0.8; }
   .pc-today-text { display: none; }
   /* No room for words in a day: a bar in the same colour; the log below has the words */
   .pc-marks .pc-badge { width: 100%; height: 8px; margin: 0; padding: 0; border-radius: 4px; font-size: 0; }
