@@ -204,6 +204,8 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-expand::before { content: "\25B8"; display: inline-block; width: 16px; }
 .pc-expand[aria-expanded="true"]::before { content: "\25BE"; }
 #pc_table .pc-more > td { padding: 4px 16px 14px; }
+.pc-editing .pc-details, .pc-editing .pc-actions, .pc-editing .pc-muted { display: none; }
+.pc-more #pc_form { border-color: #fff; margin: 4px 0 8px; }
 .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #pc_more { margin-top: 10px; }
 
