@@ -1,10 +1,10 @@
-/* Marker colours are checked for colour vision deficiency on #1a1a19. Refill and battery are the
-   closest pair, so every marker also carries a letter. */
+/* Marker colours are checked for colour vision deficiency on #1a1a19. New and refill
+   share an icon and are the closest pair, so the refilled badge says which in words. */
 #pc_page {
-  --pc-new: #3987e5;
+  --pc-new: #008300;
   --pc-refill: #c98500;
   --pc-cannula: #d55181;
-  --pc-battery: #008300;
+  --pc-battery: #3987e5;
   --pc-sensor: #7be5dc;
   --pc-surface: #1a1a19;
   --pc-line: #3a3a38;
@@ -21,7 +21,7 @@
 
 #pc_page * { box-sizing: border-box; }
 #pc_page h3 { margin: 0; font-size: 17px; }
-#pc_page button, #pc_page input { font: inherit; color: inherit; }
+#pc_page button, #pc_page input, #pc_page textarea { font: inherit; color: inherit; }
 #pc_page button { cursor: pointer; }
 #pc_page :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 
@@ -33,29 +33,79 @@
   padding: 14px;
 }
 .pc-card { margin-top: 12px; }
+.pc-tile { display: flex; flex-direction: column; }
+.pc-tile-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.pc-tile-actions .pc-button { flex: 1 1 auto; padding: 5px 8px; font-size: 13px; }
+#pc_form { scroll-margin: 60px 0 84px; }
+#pc_form_hint { margin: 2px 0 14px; max-width: 70ch; }
+#pc_form #pc_choices { margin: 0 0 14px; }
+#pc_form .pc-fields { gap: 12px; }
+#pc_units_field, #pc_charge_field { width: 130px; }
+.pc-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pc-more .pc-form-actions { flex-basis: 100%; }
+#pc_page .pc-link { min-height: 36px; margin-left: auto; padding: 5px 0; background: none; border: 0; color: var(--pc-ink); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.pc-fields ::placeholder { color: #a3a39e; opacity: 1; }
 
 #pc_current { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pc-age { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; margin: 4px 0; }
 
-.pc-mark {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+.pc-mark { flex: none; width: 24px; height: 26px; color: #fff; }
+.pc-mark svg { display: block; width: 34px; height: 34px; margin: -4px -5px; }
+.pc-mark svg [stroke] { stroke-width: 5; }
+.pc-mark.pc-new { --pc-icon-fill: #00a800; }
+.pc-mark.pc-refill { --pc-icon-fill: #f0a000; }
+/* Thin shapes, so the whole outline carries the colour */
+.pc-mark.pc-cannula { --pc-icon-fill: var(--pc-cannula); color: #f07fa8; }
+.pc-mark.pc-battery { --pc-icon-fill: var(--pc-battery); color: #6fb0ff; }
+.pc-mark.pc-sensor { --pc-icon-fill: #1a1a19; color: var(--pc-sensor); }
+/* New or refill not recorded: an empty vial */
+.pc-mark.pc-unspecified { --pc-icon-fill: transparent; color: var(--pc-muted); }
+
+.pc-tile { --pc-icon-fill: var(--pc-line); }
+.pc-tile-cannula { --pc-icon-fill: var(--pc-cannula); }
+.pc-tile-battery { --pc-icon-fill: var(--pc-battery); }
+.pc-tile-sensor { --pc-icon-fill: var(--pc-sensor); }
+.pc-tile-ok { --pc-icon-fill: var(--pc-new); }
+.pc-tile-refill { --pc-icon-fill: var(--pc-refill); }
+.pc-tile-overdue { --pc-icon-fill: #ff6b6b; }
+.pc-icon svg { display: block; width: 56px; height: 56px; }
+.pc-tile-name { margin-top: 4px; font-weight: 700; }
+.pc-tile-ok { border-color: var(--pc-new); }
+.pc-tile-cannula.pc-tile-ok { --pc-icon-fill: var(--pc-cannula); }
+.pc-tile-battery.pc-tile-ok { --pc-icon-fill: var(--pc-battery); }
+.pc-tile-sensor.pc-tile-ok { --pc-icon-fill: var(--pc-sensor); }
+.pc-tile-refill, .pc-tile-soon { border: 2px solid var(--pc-refill); background: #33260a; }
+.pc-tile-overdue, .pc-tile-urgent { border: 2px solid #ff6b6b; background: #3a1414; }
+.pc-bar { height: 8px; margin: 6px 0; border-radius: 4px; background: #3a3a38; overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: #00a800; }
+.pc-tile-refill .pc-bar i, .pc-tile-soon .pc-bar i { background: #f0a000; }
+.pc-tile-overdue .pc-bar i, .pc-tile-urgent .pc-bar i { background: #ff6b6b; }
+.pc-tile-unknown .pc-bar i { background: var(--pc-muted); }
+.pc-badge { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 1px 7px; border-radius: 9px; font-size: 12px; font-weight: 700; }
+.pc-badge-ok { background: var(--pc-new); color: #fff; }
+.pc-badge-refill { background: var(--pc-refill); color: #000; }
+.pc-badge-unknown { border: 1px dashed var(--pc-muted); color: var(--pc-ink); }
+.pc-limit { margin-top: 6px; font-size: 13px; }
+.pc-limit-refill, .pc-limit-soon { color: #ffc14d; font-weight: 700; }
+.pc-limit-overdue, .pc-limit-urgent { color: #ff9d9d; font-weight: 700; }
+
+#pc_nav {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: #1a1a19;
+  border-top: 1px solid #3a3a38;
 }
-.pc-mark.pc-new { background: var(--pc-new); color: #000; }
-.pc-mark.pc-refill { background: var(--pc-refill); color: #000; }
-.pc-mark.pc-cannula { background: var(--pc-cannula); color: #000; }
-.pc-mark.pc-battery { background: var(--pc-battery); }
-.pc-mark.pc-sensor { background: var(--pc-sensor); color: #000; }
-.pc-mark.pc-unspecified { background: transparent; border: 2px dashed var(--pc-new); }
+#pc_nav a { color: #b5b5b0; font-size: 12px; text-align: center; text-decoration: none; }
+#pc_nav a:hover, #pc_nav a[aria-current] { color: #fff; }
+#pc_nav a[aria-current] { font-weight: 700; }
+#pc_nav svg { display: block; width: 22px; height: 22px; margin: 0 auto 2px; }
+#pc_nav ~ .authentication-status { margin-bottom: 80px; }
 
 .pc-button, .pc-chip {
   min-height: 36px;
@@ -76,7 +126,7 @@
 .pc-fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .pc-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--pc-muted); }
 .pc-fields .pc-wide { flex: 1 1 200px; }
-.pc-fields input {
+.pc-fields input, .pc-fields textarea {
   width: 100%;
   min-height: 36px;
   padding: 5px 8px;
@@ -85,7 +135,7 @@
   border-radius: 8px;
   color-scheme: dark;
 }
-#pc_page .pc-fields input { color: var(--pc-ink); font-size: 16px; }
+#pc_page .pc-fields input, #pc_page .pc-fields textarea { color: var(--pc-ink); font-size: 16px; }
 #pc_status:not(:empty) { margin-top: 10px; }
 .pc-error { color: #ff9d9d; }
 
@@ -96,6 +146,12 @@
 #pc_show_month { margin-left: 0; }
 
 #pc_grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+/* The day the cartridge or sensor in use must be replaced */
+.pc-expiry { padding-left: 6px; border-left: 3px solid var(--pc-muted); color: #f08585; font-size: 12px; line-height: 1.25; }
+.pc-expiry-new { border-color: #00a800; }
+.pc-expiry-refill { border-color: #f0a000; }
+.pc-expiry-sensor { border-color: var(--pc-sensor); }
+.pc-expiry .pc-mark { display: none; }
 .pc-weekday { text-align: center; font-size: 12px; color: var(--pc-muted); }
 .pc-day {
   position: relative;
@@ -115,7 +171,10 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-out { background: transparent; }
 .pc-out > .pc-date, .pc-out > .pc-marks { opacity: 0.55; }
 .pc-date { font-size: 13px; }
-.pc-today > .pc-date { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.pc-day.pc-today { outline: 3px solid #fff; outline-offset: -1px; }
+#pc_page .pc-day.pc-today:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pc-today > .pc-date { align-self: flex-start; padding: 1px 8px; border-radius: 10px; background: #fff; color: #000; font-weight: 700; opacity: 1; }
+.pc-today-text { margin-left: 5px; }
 .pc-marks { display: flex; flex-direction: column; gap: 3px; }
 .pc-entry { display: flex; align-items: center; gap: 5px; font-size: 13px; }
 
@@ -144,7 +203,6 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-fills { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
 .pc-fills li { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: var(--pc-muted); }
 .pc-fills .pc-this { color: var(--pc-ink); font-weight: 700; }
-.pc-fills .pc-mark { width: 16px; height: 16px; font-size: 10px; }
 .pc-notes { margin-top: 6px; font-style: italic; overflow-wrap: anywhere; }
 
 #pc_page #pc_filters { margin: 0; padding: 0; }
@@ -161,6 +219,14 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-expand::before { content: "\25B8"; display: inline-block; width: 16px; }
 .pc-expand[aria-expanded="true"]::before { content: "\25BE"; }
 #pc_table .pc-more > td { padding: 4px 16px 14px; }
+/* The entry and its form read as one block, not a box in a box */
+#pc_table .pc-editing-row, #pc_table .pc-editing { background: #2c2c2a; }
+.pc-editing-row .pc-edit { visibility: hidden; }
+.pc-editing .pc-details, .pc-editing .pc-actions, .pc-editing .pc-more-by { display: none; }
+#pc_table .pc-editing > td { padding: 0 16px 16px; }
+.pc-more #pc_form { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.pc-edit { border-color: #fff; font-weight: 700; }
+#pc_table .pc-row-edit { padding-right: 0; text-align: right; }
 .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #pc_more { margin-top: 10px; }
 
@@ -170,10 +236,29 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
   .pc-age { font-size: 17px; gap: 5px; }
   .pc-day { min-height: 62px; padding: 4px; }
   .pc-marks { flex-direction: row; flex-wrap: wrap; }
-  .pc-entry-text { display: none; }
+  .pc-entry-text, .pc-expiry-text { display: none; }
+  .pc-expiry { padding: 0; border: 0; }
+  .pc-expiry .pc-mark { display: block; --pc-icon-fill: transparent; color: #f08585; opacity: 0.8; }
+  .pc-today-text { display: none; }
+  /* No room for words in a day: a bar in the same colour; the log below has the words */
+  .pc-marks .pc-badge { width: 100%; height: 8px; margin: 0; padding: 0; border-radius: 4px; font-size: 0; }
   .pc-tip { display: none !important; }
   #pc_table thead { display: none; }
-  .pc-row { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; }
-  #pc_table .pc-row td { padding: 2px 0; }
+  /* What changed, then when, then notes, with Edit always at the right */
+  .pc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 0; }
+  #pc_table .pc-row td { grid-column: 1; padding: 2px 0; }
+  #pc_table .pc-row td:nth-child(2) { grid-row: 1; }
+  #pc_table .pc-row .pc-row-edit { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+  #pc_table .pc-row.pc-editing-row { padding: 10px; }
+  #pc_table .pc-more > td { padding: 4px 0 14px; }
+  #pc_table .pc-editing > td { padding: 0 10px 14px; }
+  .pc-button, .pc-chip, .pc-fields input, .pc-fields textarea, #pc_page .pc-link { min-height: 44px; }
+  #pc_form #pc_choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pc_form .pc-chip { padding: 5px 8px; font-size: 14px; text-align: left; }
+  #pc_form .pc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pc_form .pc-fields label { min-width: 0; width: auto; }
+  #pc_form .pc-wide, .pc-form-actions { grid-column: 1 / -1; }
+  #pc_save { flex: 1 1 auto; }
+  #pc_page .pc-link { flex-basis: 100%; text-align: left; }
   #pc_table .pc-row td:empty { display: none; }
 }

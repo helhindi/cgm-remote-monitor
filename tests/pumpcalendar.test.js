@@ -40,6 +40,24 @@ describe('Pump change calendar', function () {
     should(second.cartridge.until).equal(null);
   });
 
+  it('counts 7 days from the new cartridge and allows one refill in them', function () {
+    const day = n => `2026-01-${String(n).padStart(2, '0')}T08:00:00Z`;
+    const fitted = change('Insulin Change', day(1), 'New cartridge');
+    const refill = change('Insulin Change', day(4), 'Refill');
+    const next = change('Insulin Change', day(9), 'New cartridge');
+    const allowed = (list, at, skip) => should(pumpEvents.refillProblem(list, Date.parse(at), skip)).equal(null);
+    const refused = (list, at, why) => pumpEvents.refillProblem(list, Date.parse(at)).should.match(why);
+
+    pumpEvents.build([fitted, refill])[1].cartridge.due.should.equal(Date.parse(day(8)));
+    allowed([], day(4));
+    allowed([fitted], day(4));
+    allowed([fitted, refill, next], day(10));
+    allowed([fitted, refill], day(5), refill._id);
+    refused([fitted, refill], day(5), /already/);
+    refused([fitted, refill], day(2), /already/);
+    refused([fitted], day(8), /7 days/);
+  });
+
   it('starts a cartridge at a refill when nothing earlier is logged', function () {
     const [refill] = pumpEvents.build([change('Insulin Change', '2026-01-05T08:00:00Z', 'Refill')]);
     refill.cartridge.fills.should.eql([refill]);
@@ -61,6 +79,40 @@ describe('Pump change calendar', function () {
   it('does not count a future entry as the current one', function () {
     const events = pumpEvents.build([change('Site Change', '2026-01-04T08:00:00Z'), change('Site Change', '2026-01-09T08:00:00Z')]);
     pumpEvents.current(events, Date.parse('2026-01-05T08:00:00Z')).cannula.should.equal(events[0]);
+  });
+
+  it('says how much of a cannula, sensor or battery is left', function () {
+    const at = (type, hours, notes) => {
+      const [e] = pumpEvents.build([Object.assign(change(type, '2026-01-01T00:00:00Z'), { notes })]);
+      return pumpEvents.life(e, e.mills + hours * 3600000);
+    };
+    [['Site Change', 47, 'ok'], ['Site Change', 48, 'soon'], ['Site Change', 72, 'urgent']
+      , ['Sensor Change', 215, 'ok'], ['Sensor Change', 216, 'soon'], ['Sensor Change', 312, 'urgent']
+      , ['Pump Battery Change', 215, 'ok'], ['Pump Battery Change', 216, 'soon'], ['Pump Battery Change', 576, 'urgent']
+    ].forEach(([type, hours, state]) => at(type, hours).state.should.equal(state));
+    at('Site Change', 18).percent.should.equal(75);
+    at('Site Change', 100).percent.should.equal(0);
+    at('Pump Battery Change', 1, '60% AA').should.containEql({ charge: 60, percent: 60, state: 'soon' });
+    at('Pump Battery Change', 1, '[[status-charge:80]] 20% when swapped').charge.should.equal(80);
+    at('Pump Battery Change', 700, '100%').state.should.equal('ok');
+    const [sensor] = pumpEvents.build([change('Sensor Change', '2026-01-01T08:00:00Z'), change('Sensor Start', '2026-01-01T10:00:00Z')]);
+    pumpEvents.life(sensor, sensor.mills).due.should.equal(Date.parse('2026-01-16T10:00:00Z'));
+  });
+
+  it('keeps units and charge in the notes, and never as an insulin dose', function () {
+    const cartridge = pumpEvents.writeAmount('cartridge', {}, '160', 'lot 7');
+    cartridge.should.eql({ cartridgeUnits: 160, notes: '160U lot 7' });
+    pumpEvents.readAmount('cartridge', cartridge).should.eql({ amount: '160', notes: 'lot 7' });
+    pumpEvents.readAmount('cartridge', { insulin: 160, notes: 'lot 7' }).amount.should.equal('160');
+    pumpEvents.writeAmount('cartridge', { insulin: 160 }, '160', '').should.eql({ cartridgeUnits: 160, notes: '160U' });
+    pumpEvents.writeAmount('cartridge', cartridge, '', 'lot 7').should.eql({ notes: 'lot 7' });
+    const battery = pumpEvents.writeAmount('battery', {}, '80', '20% when swapped');
+    battery.should.eql({ notes: '[[status-charge:80]] 20% when swapped' });
+    pumpEvents.readAmount('battery', battery).should.eql({ amount: '80', notes: '20% when swapped' });
+    pumpEvents.notesText(battery).should.equal('80% charge. 20% when swapped');
+    pumpEvents.notesText({ notes: '[[status-charge:100]]' }).should.equal('100% charge');
+    pumpEvents.readAmount('battery', { notes: '80% new AA' }).should.eql({ amount: '80', notes: 'new AA' });
+    pumpEvents.writeAmount('cannula', {}, '', 'left arm').should.eql({ notes: 'left arm' });
   });
 
   it('formats durations', function () {
