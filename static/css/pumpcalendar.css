@@ -21,7 +21,7 @@
 
 #pc_page * { box-sizing: border-box; }
 #pc_page h3 { margin: 0; font-size: 17px; }
-#pc_page button, #pc_page input { font: inherit; color: inherit; }
+#pc_page button, #pc_page input, #pc_page textarea { font: inherit; color: inherit; }
 #pc_page button { cursor: pointer; }
 #pc_page :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 
@@ -33,6 +33,8 @@
   padding: 14px;
 }
 .pc-card { margin-top: 12px; }
+.pc-tile { cursor: pointer; }
+@media (hover: hover) { .pc-tile:hover { border-color: #fff; } }
 
 #pc_current { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pc-age { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; margin: 4px 0; }
@@ -114,7 +116,7 @@
 .pc-fields { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .pc-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--pc-muted); }
 .pc-fields .pc-wide { flex: 1 1 200px; }
-.pc-fields input {
+.pc-fields input, .pc-fields textarea {
   width: 100%;
   min-height: 36px;
   padding: 5px 8px;
@@ -123,7 +125,7 @@
   border-radius: 8px;
   color-scheme: dark;
 }
-#pc_page .pc-fields input { color: var(--pc-ink); font-size: 16px; }
+#pc_page .pc-fields input, #pc_page .pc-fields textarea { color: var(--pc-ink); font-size: 16px; }
 #pc_status:not(:empty) { margin-top: 10px; }
 .pc-error { color: #ff9d9d; }
 
