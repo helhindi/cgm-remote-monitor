@@ -93,6 +93,7 @@ describe('Pump change calendar', function () {
     at('Site Change', 18).percent.should.equal(75);
     at('Site Change', 100).percent.should.equal(0);
     at('Pump Battery Change', 1, '60% AA').should.containEql({ charge: 60, percent: 60, state: 'soon' });
+    at('Pump Battery Change', 1, '[[status-charge:80]] 20% when swapped').charge.should.equal(80);
     at('Pump Battery Change', 700, '100%').state.should.equal('ok');
     const [sensor] = pumpEvents.build([change('Sensor Change', '2026-01-01T08:00:00Z'), change('Sensor Start', '2026-01-01T10:00:00Z')]);
     pumpEvents.life(sensor, sensor.mills).due.should.equal(Date.parse('2026-01-16T10:00:00Z'));
@@ -105,7 +106,11 @@ describe('Pump change calendar', function () {
     pumpEvents.readAmount('cartridge', { insulin: 160, notes: 'lot 7' }).amount.should.equal('160');
     pumpEvents.writeAmount('cartridge', { insulin: 160 }, '160', '').should.eql({ cartridgeUnits: 160, notes: '160U' });
     pumpEvents.writeAmount('cartridge', cartridge, '', 'lot 7').should.eql({ notes: 'lot 7' });
-    pumpEvents.writeAmount('battery', {}, '80', '').should.eql({ notes: '80%' });
+    const battery = pumpEvents.writeAmount('battery', {}, '80', '20% when swapped');
+    battery.should.eql({ notes: '[[status-charge:80]] 20% when swapped' });
+    pumpEvents.readAmount('battery', battery).should.eql({ amount: '80', notes: '20% when swapped' });
+    pumpEvents.notesText(battery).should.equal('80% charge. 20% when swapped');
+    pumpEvents.notesText({ notes: '[[status-charge:100]]' }).should.equal('100% charge');
     pumpEvents.readAmount('battery', { notes: '80% new AA' }).should.eql({ amount: '80', notes: 'new AA' });
     pumpEvents.writeAmount('cannula', {}, '', 'left arm').should.eql({ notes: 'left arm' });
   });
