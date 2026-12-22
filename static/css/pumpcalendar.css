@@ -37,25 +37,17 @@
 #pc_current { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pc-age { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; margin: 4px 0; }
 
-.pc-mark {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-.pc-mark.pc-new { background: var(--pc-new); }
-.pc-mark.pc-refill { background: var(--pc-refill); color: #000; }
-.pc-mark.pc-cannula { background: var(--pc-cannula); color: #000; }
-.pc-mark.pc-battery { background: var(--pc-battery); color: #000; }
-.pc-mark.pc-sensor { background: var(--pc-sensor); color: #000; }
-.pc-mark.pc-unspecified { background: transparent; border: 2px dashed var(--pc-muted); }
+.pc-mark { flex: none; width: 24px; height: 26px; color: #fff; }
+.pc-mark svg { display: block; width: 34px; height: 34px; margin: -4px -5px; }
+.pc-mark svg [stroke] { stroke-width: 5; }
+.pc-mark.pc-new { --pc-icon-fill: #00a800; }
+.pc-mark.pc-refill { --pc-icon-fill: #f0a000; }
+/* Thin shapes, so the whole outline carries the colour */
+.pc-mark.pc-cannula { --pc-icon-fill: var(--pc-cannula); color: #f07fa8; }
+.pc-mark.pc-battery { --pc-icon-fill: var(--pc-battery); color: #6fb0ff; }
+.pc-mark.pc-sensor { --pc-icon-fill: #1a1a19; color: var(--pc-sensor); }
+/* New or refill not recorded: an empty vial */
+.pc-mark.pc-unspecified { --pc-icon-fill: transparent; color: var(--pc-muted); }
 
 .pc-tile { --pc-icon-fill: var(--pc-line); }
 .pc-tile-cannula { --pc-icon-fill: var(--pc-cannula); }
@@ -168,7 +160,6 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-fills { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
 .pc-fills li { display: flex; align-items: center; gap: 6px; margin-top: 3px; color: var(--pc-muted); }
 .pc-fills .pc-this { color: var(--pc-ink); font-weight: 700; }
-.pc-fills .pc-mark { width: 16px; height: 16px; font-size: 10px; }
 .pc-notes { margin-top: 6px; font-style: italic; overflow-wrap: anywhere; }
 
 #pc_page #pc_filters { margin: 0; padding: 0; }
