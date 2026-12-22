@@ -40,6 +40,24 @@ describe('Pump change calendar', function () {
     should(second.cartridge.until).equal(null);
   });
 
+  it('counts 7 days from the new cartridge and allows one refill in them', function () {
+    const day = n => `2026-01-${String(n).padStart(2, '0')}T08:00:00Z`;
+    const fitted = change('Insulin Change', day(1), 'New cartridge');
+    const refill = change('Insulin Change', day(4), 'Refill');
+    const next = change('Insulin Change', day(9), 'New cartridge');
+    const allowed = (list, at, skip) => should(pumpEvents.refillProblem(list, Date.parse(at), skip)).equal(null);
+    const refused = (list, at, why) => pumpEvents.refillProblem(list, Date.parse(at)).should.match(why);
+
+    pumpEvents.build([fitted, refill])[1].cartridge.due.should.equal(Date.parse(day(8)));
+    allowed([], day(4));
+    allowed([fitted], day(4));
+    allowed([fitted, refill, next], day(10));
+    allowed([fitted, refill], day(5), refill._id);
+    refused([fitted, refill], day(5), /already/);
+    refused([fitted, refill], day(2), /already/);
+    refused([fitted], day(8), /7 days/);
+  });
+
   it('starts a cartridge at a refill when nothing earlier is logged', function () {
     const [refill] = pumpEvents.build([change('Insulin Change', '2026-01-05T08:00:00Z', 'Refill')]);
     refill.cartridge.fills.should.eql([refill]);

@@ -1,10 +1,10 @@
-/* Marker colours are checked for colour vision deficiency on #1a1a19. Refill and battery are the
+/* Marker colours are checked for colour vision deficiency on #1a1a19. New and refill are the
    closest pair, so every marker also carries a letter. */
 #pc_page {
-  --pc-new: #3987e5;
+  --pc-new: #008300;
   --pc-refill: #c98500;
   --pc-cannula: #d55181;
-  --pc-battery: #008300;
+  --pc-battery: #3987e5;
   --pc-sensor: #7be5dc;
   --pc-surface: #1a1a19;
   --pc-line: #3a3a38;
@@ -50,12 +50,23 @@
   font-weight: 700;
   line-height: 1;
 }
-.pc-mark.pc-new { background: var(--pc-new); color: #000; }
+.pc-mark.pc-new { background: var(--pc-new); }
 .pc-mark.pc-refill { background: var(--pc-refill); color: #000; }
 .pc-mark.pc-cannula { background: var(--pc-cannula); color: #000; }
-.pc-mark.pc-battery { background: var(--pc-battery); }
+.pc-mark.pc-battery { background: var(--pc-battery); color: #000; }
 .pc-mark.pc-sensor { background: var(--pc-sensor); color: #000; }
-.pc-mark.pc-unspecified { background: transparent; border: 2px dashed var(--pc-new); }
+.pc-mark.pc-unspecified { background: transparent; border: 2px dashed var(--pc-muted); }
+
+.pc-tile-ok { border-color: var(--pc-new); }
+.pc-tile-refill { border: 2px solid var(--pc-refill); background: #33260a; }
+.pc-tile-overdue { border: 2px solid #ff6b6b; background: #3a1414; }
+.pc-badge { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 1px 7px; border-radius: 9px; font-size: 12px; font-weight: 700; }
+.pc-badge-ok { background: var(--pc-new); color: #fff; }
+.pc-badge-refill { background: var(--pc-refill); color: #000; }
+.pc-badge-unknown { border: 1px dashed var(--pc-muted); color: var(--pc-ink); }
+.pc-limit { margin-top: 6px; font-size: 13px; }
+.pc-limit-refill { color: #ffc14d; font-weight: 700; }
+.pc-limit-overdue { color: #ff9d9d; font-weight: 700; }
 
 .pc-button, .pc-chip {
   min-height: 36px;
