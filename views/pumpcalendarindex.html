@@ -40,15 +40,19 @@
 
       <form id="pc_form" class="pc-card">
         <h3 id="pc_form_title"></h3>
+        <p id="pc_form_hint" class="pc-muted"></p>
         <div id="pc_choices" role="group" aria-labelledby="pc_form_title"></div>
         <div class="pc-fields">
           <label><span class="translate">Date</span> <input type="date" id="pc_date" required></label>
           <label><span class="translate">Time</span> <input type="time" id="pc_time" required></label>
           <label id="pc_units_field"><span class="translate">Cartridge units</span> <input type="number" id="pc_units" min="0" step="0.1" inputmode="decimal"></label>
           <label id="pc_charge_field"><span class="translate">Charge %</span> <input type="number" id="pc_charge" min="0" max="100" step="1" inputmode="numeric"></label>
-          <label class="pc-wide"><span class="translate">Notes</span> <textarea id="pc_notes" rows="1" placeholder="Lot, site, charge, anything useful"></textarea></label>
-          <button type="submit" id="pc_save" class="pc-button pc-primary"></button>
-          <button type="button" id="pc_cancel" class="pc-button translate">Cancel</button>
+          <label class="pc-wide"><span class="translate">Notes</span> <textarea id="pc_notes" rows="1" placeholder="Lot, site, anything useful"></textarea></label>
+          <div class="pc-form-actions">
+            <button type="submit" id="pc_save" class="pc-button pc-primary"></button>
+            <button type="button" id="pc_cancel" class="pc-button translate">Cancel</button>
+            <button type="button" id="pc_any_type" class="pc-link translate">Logged as the wrong item?</button>
+          </div>
         </div>
         <div id="pc_status" role="status"></div>
       </form>
@@ -82,7 +86,7 @@
         </div>
         <p id="pc_empty" class="pc-muted"></p>
         <table id="pc_table">
-          <thead><tr><th class="translate">Date</th><th class="translate">Change</th><th class="translate">Time in use</th><th class="translate">Notes</th></tr></thead>
+          <thead><tr><th class="translate">Date</th><th class="translate">Change</th><th class="translate">Time in use</th><th class="translate">Notes</th><th></th></tr></thead>
           <tbody id="pc_log"></tbody>
         </table>
         <button type="button" id="pc_more" class="pc-button translate">Show more</button>

@@ -33,8 +33,18 @@
   padding: 14px;
 }
 .pc-card { margin-top: 12px; }
-.pc-tile { cursor: pointer; }
-@media (hover: hover) { .pc-tile:hover { border-color: #fff; } }
+.pc-tile { display: flex; flex-direction: column; }
+.pc-tile-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.pc-tile-actions .pc-button { flex: 1 1 auto; padding: 5px 8px; font-size: 13px; }
+#pc_form { scroll-margin: 60px 0 84px; }
+#pc_form_hint { margin: 2px 0 14px; max-width: 70ch; }
+#pc_form #pc_choices { margin: 0 0 14px; }
+#pc_form .pc-fields { gap: 12px; }
+#pc_units_field, #pc_charge_field { width: 130px; }
+.pc-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pc-more .pc-form-actions { flex-basis: 100%; }
+#pc_page .pc-link { min-height: 36px; margin-left: auto; padding: 5px 0; background: none; border: 0; color: var(--pc-ink); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.pc-fields ::placeholder { color: #a3a39e; opacity: 1; }
 
 #pc_current { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pc-age { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; margin: 4px 0; }
@@ -159,7 +169,10 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-out { background: transparent; }
 .pc-out > .pc-date, .pc-out > .pc-marks { opacity: 0.55; }
 .pc-date { font-size: 13px; }
-.pc-today > .pc-date { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.pc-day.pc-today { outline: 3px solid #fff; outline-offset: -1px; }
+#pc_page .pc-day.pc-today:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pc-today > .pc-date { align-self: flex-start; padding: 1px 8px; border-radius: 10px; background: #fff; color: #000; font-weight: 700; opacity: 1; }
+.pc-today-text { margin-left: 5px; }
 .pc-marks { display: flex; flex-direction: column; gap: 3px; }
 .pc-entry { display: flex; align-items: center; gap: 5px; font-size: 13px; }
 
@@ -204,8 +217,14 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
 .pc-expand::before { content: "\25B8"; display: inline-block; width: 16px; }
 .pc-expand[aria-expanded="true"]::before { content: "\25BE"; }
 #pc_table .pc-more > td { padding: 4px 16px 14px; }
-.pc-editing .pc-details, .pc-editing .pc-actions, .pc-editing .pc-muted { display: none; }
-.pc-more #pc_form { border-color: #fff; margin: 4px 0 8px; }
+/* The entry and its form read as one block, not a box in a box */
+#pc_table .pc-editing-row, #pc_table .pc-editing { background: #2c2c2a; }
+.pc-editing-row .pc-edit { visibility: hidden; }
+.pc-editing .pc-details, .pc-editing .pc-actions, .pc-editing .pc-more-by { display: none; }
+#pc_table .pc-editing > td { padding: 0 16px 16px; }
+.pc-more #pc_form { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+.pc-edit { border-color: #fff; font-weight: 700; }
+#pc_table .pc-row-edit { padding-right: 0; text-align: right; }
 .pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #pc_more { margin-top: 10px; }
 
@@ -217,11 +236,26 @@ button.pc-day:hover, .pc-day.pc-selected { background: #2c2c2a; }
   .pc-marks { flex-direction: row; flex-wrap: wrap; }
   .pc-entry-text, .pc-expiry-text { display: none; }
   .pc-expiry-short { display: inline; font-size: 11px; }
+  .pc-today-text { display: none; }
   /* No room for words in a day: a bar in the same colour; the log below has the words */
   .pc-marks .pc-badge { width: 100%; height: 8px; margin: 0; padding: 0; border-radius: 4px; font-size: 0; }
   .pc-tip { display: none !important; }
   #pc_table thead { display: none; }
-  .pc-row { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; }
-  #pc_table .pc-row td { padding: 2px 0; }
+  /* What changed, then when, then notes, with Edit always at the right */
+  .pc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 0; }
+  #pc_table .pc-row td { grid-column: 1; padding: 2px 0; }
+  #pc_table .pc-row td:nth-child(2) { grid-row: 1; }
+  #pc_table .pc-row .pc-row-edit { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+  #pc_table .pc-row.pc-editing-row { padding: 10px; }
+  #pc_table .pc-more > td { padding: 4px 0 14px; }
+  #pc_table .pc-editing > td { padding: 0 10px 14px; }
+  .pc-button, .pc-chip, .pc-fields input, .pc-fields textarea, #pc_page .pc-link { min-height: 44px; }
+  #pc_form #pc_choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pc_form .pc-chip { padding: 5px 8px; font-size: 14px; text-align: left; }
+  #pc_form .pc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #pc_form .pc-fields label { min-width: 0; width: auto; }
+  #pc_form .pc-wide, .pc-form-actions { grid-column: 1 / -1; }
+  #pc_save { flex: 1 1 auto; }
+  #pc_page .pc-link { flex-basis: 100%; text-align: left; }
   #pc_table .pc-row td:empty { display: none; }
 }
