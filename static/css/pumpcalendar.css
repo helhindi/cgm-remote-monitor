@@ -1,5 +1,5 @@
-/* Marker colours are checked for colour vision deficiency on #1a1a19. New and refill are the
-   closest pair, so every marker also carries a letter. */
+/* Marker colours are checked for colour vision deficiency on #1a1a19. New and refill
+   share an icon and are the closest pair, so the refilled badge says which in words. */
 #pc_page {
   --pc-new: #008300;
   --pc-refill: #c98500;
@@ -59,15 +59,41 @@
 .pc-icon svg { display: block; width: 56px; height: 56px; }
 .pc-tile-name { margin-top: 4px; font-weight: 700; }
 .pc-tile-ok { border-color: var(--pc-new); }
-.pc-tile-refill { border: 2px solid var(--pc-refill); background: #33260a; }
-.pc-tile-overdue { border: 2px solid #ff6b6b; background: #3a1414; }
+.pc-tile-cannula.pc-tile-ok { --pc-icon-fill: var(--pc-cannula); }
+.pc-tile-battery.pc-tile-ok { --pc-icon-fill: var(--pc-battery); }
+.pc-tile-sensor.pc-tile-ok { --pc-icon-fill: var(--pc-sensor); }
+.pc-tile-refill, .pc-tile-soon { border: 2px solid var(--pc-refill); background: #33260a; }
+.pc-tile-overdue, .pc-tile-urgent { border: 2px solid #ff6b6b; background: #3a1414; }
+.pc-bar { height: 8px; margin: 6px 0; border-radius: 4px; background: #3a3a38; overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: #00a800; }
+.pc-tile-refill .pc-bar i, .pc-tile-soon .pc-bar i { background: #f0a000; }
+.pc-tile-overdue .pc-bar i, .pc-tile-urgent .pc-bar i { background: #ff6b6b; }
+.pc-tile-unknown .pc-bar i { background: var(--pc-muted); }
 .pc-badge { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 1px 7px; border-radius: 9px; font-size: 12px; font-weight: 700; }
 .pc-badge-ok { background: var(--pc-new); color: #fff; }
 .pc-badge-refill { background: var(--pc-refill); color: #000; }
 .pc-badge-unknown { border: 1px dashed var(--pc-muted); color: var(--pc-ink); }
 .pc-limit { margin-top: 6px; font-size: 13px; }
-.pc-limit-refill { color: #ffc14d; font-weight: 700; }
-.pc-limit-overdue { color: #ff9d9d; font-weight: 700; }
+.pc-limit-refill, .pc-limit-soon { color: #ffc14d; font-weight: 700; }
+.pc-limit-overdue, .pc-limit-urgent { color: #ff9d9d; font-weight: 700; }
+
+#pc_nav {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: #1a1a19;
+  border-top: 1px solid #3a3a38;
+}
+#pc_nav a { color: #b5b5b0; font-size: 12px; text-align: center; text-decoration: none; }
+#pc_nav a:hover, #pc_nav a[aria-current] { color: #fff; }
+#pc_nav a[aria-current] { font-weight: 700; }
+#pc_nav svg { display: block; width: 22px; height: 22px; margin: 0 auto 2px; }
+#pc_nav ~ .authentication-status { margin-bottom: 80px; }
 
 .pc-button, .pc-chip {
   min-height: 36px;
